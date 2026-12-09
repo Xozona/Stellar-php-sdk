@@ -7,6 +7,17 @@
 
 Build and sign Stellar transactions, query [Horizon](https://developers.stellar.org/docs/data/apis/horizon), and interact with [Soroban](https://developers.stellar.org/docs/build/smart-contracts/overview) smart contracts via RPC. Communicate with anchors and external services using built-in support for 23 SEPs.
 
+## Features
+
+- Build, sign, and submit transactions with a fluent, typed builder API.
+- Query Horizon for accounts, balances, transactions, operations, effects, offers, and order books.
+- Stream live ledger updates through server-sent event subscriptions.
+- Deploy and invoke Soroban smart contracts over RPC, including Stellar Asset Contract helpers.
+- Integrate with anchors and wallets through built-in support for 23 Stellar Ecosystem Proposals (SEPs).
+- Encode and decode XDR, TXREP, and SEP-51 representations, with generated types kept current.
+- Manage keys, muxed accounts, signed payloads, and BIP-39 mnemonics.
+- Rely on full PHPDoc, a PHPStan level 6 gate, and a large unit-test suite.
+
 ## Table of contents
 
 - [Features](#features)
