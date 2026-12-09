@@ -96,6 +96,43 @@ $result = $client->invokeMethod('hello', [XdrSCVal::forSymbol('World')]);
 
 For complete walkthroughs, see the [documentation](docs/).
 
+### Your first end-to-end transaction
+
+This walkthrough creates two accounts on testnet, funds them with FriendBot, sends a payment, and reads the result. It matches the [quick-start guide](docs/quick-start.md).
+
+```php
+<?php
+require 'vendor/autoload.php';
+
+use Soneso\StellarSDK\Asset;
+use Soneso\StellarSDK\Crypto\KeyPair;
+use Soneso\StellarSDK\Network;
+use Soneso\StellarSDK\PaymentOperationBuilder;
+use Soneso\StellarSDK\StellarSDK;
+use Soneso\StellarSDK\TransactionBuilder;
+use Soneso\StellarSDK\Util\FriendBot;
+
+$alice = KeyPair::random();
+$bob = KeyPair::random();
+
+FriendBot::fundTestAccount($alice->getAccountId());
+FriendBot::fundTestAccount($bob->getAccountId());
+
+$sdk = StellarSDK::getTestNetInstance();
+$aliceAccount = $sdk->requestAccount($alice->getAccountId());
+
+$payment = (new PaymentOperationBuilder($bob->getAccountId(), Asset::native(), '100'))->build();
+$transaction = (new TransactionBuilder($aliceAccount))->addOperation($payment)->build();
+$transaction->sign($alice, Network::testnet());
+
+$response = $sdk->submitTransaction($transaction);
+if ($response->isSuccessful()) {
+    echo 'Payment sent: ' . $response->getHash() . PHP_EOL;
+}
+```
+
+For the public network, replace `getTestNetInstance()` with `getPublicNetInstance()` and `Network::testnet()` with `Network::public()`.
+
 ## Supported networks
 
 The `Network` helper supplies the passphrase for a network, and each client takes a Horizon or RPC URL:
