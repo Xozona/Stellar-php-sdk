@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- The README documents the features, requirements, supported networks, development, security, versioning, and related SDKs, and links the new `SECURITY.md`, `SUPPORT.md`, and `CODE_OF_CONDUCT.md`.
+
 ### Added
 - `ClaimantPredicateResponse::getBeforeAbsoluteTimeEpoch()` returns Horizon's `abs_before_epoch` string unchanged, with `absBeforeEpoch` as a fallback, or null when absent.
 - `XdrBuffer::assertFullyConsumed()` checks that a buffer holds no unread bytes.
