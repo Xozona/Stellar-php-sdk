@@ -138,6 +138,10 @@ This repository includes an [Agent Skill](https://agentskills.io) that teaches A
 - Build the API reference with `composer docs`.
 - Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup details and [AGENTS.md](AGENTS.md) for the definition of done.
 
+## Security
+
+Please report suspected vulnerabilities privately instead of opening a public issue. See [SECURITY.md](SECURITY.md) for the disclosure process and the supported versions. Do not include secret seeds or signed transaction envelopes in public reports.
+
 ## Feedback
 
 If you're using this SDK, feedback helps improve it:
