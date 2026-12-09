@@ -255,6 +255,22 @@ PHP 8.1 or newer with `bcmath`, `gmp`, `mbstring`, and `sodium`. See [Requiremen
 **Where is the API reference?**
 The generated [API reference](https://soneso.github.io/stellar-php-sdk/) documents every public class and method. The guides under [docs/](docs/) cover tasks end to end.
 
+## Troubleshooting
+
+Most failures surface as a result code on the submission response. See [error handling](docs/sdk-usage.md#error-handling) for the full flow.
+
+| Symptom | Likely cause | Fix |
+|---------|--------------|-----|
+| `tx_bad_seq` | The account sequence number changed since you loaded it. | Reload the account with `requestAccount()` and rebuild the transaction. |
+| `tx_insufficient_fee` | The fee is below the current network minimum. | Raise the fee for the current network load. |
+| `tx_insufficient_balance` | Not enough XLM to cover the fee and reserves. | Fund the account and keep the minimum reserve available. |
+| `op_no_trust` | The destination has no trustline for the asset. | Create the trustline on the destination first. |
+| `op_underfunded` | The source lacks the asset amount. | Check the source balance against the amount sent. |
+| `op_low_reserve` | The operation would drop the account below the minimum reserve. | Leave enough XLM for the base reserve and open trustlines. |
+| A valid signature is rejected | Signed with the wrong network passphrase. | Sign with the passphrase of the target network. |
+
+Wrap submission in a `try`/`catch` for `Soneso\StellarSDK\Exceptions\HorizonRequestException` and read `getHorizonErrorResponse()` for the detailed transaction and operation result codes.
+
 ## Development
 
 - Install dependencies with `composer install --prefer-dist --no-progress`.
