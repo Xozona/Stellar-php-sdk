@@ -238,6 +238,23 @@ $client = SorobanClient::forClientOptions(new ClientOptions(
 $result = $client->invokeMethod('hello', [XdrSCVal::forSymbol('World')]);
 ```
 
+## FAQ
+
+**Does the SDK support mainnet, testnet, and futurenet?**
+Yes. Use `StellarSDK::getPublicNetInstance()` with `Network::public()`, `getTestNetInstance()` with `Network::testnet()`, or `getFutureNetInstance()` with `Network::futurenet()`. Always sign with the passphrase of the network you submit to.
+
+**How do I fund a testnet account?**
+Call `FriendBot::fundTestAccount($accountId)`. It only works on testnet; on the public network an existing funded account creates new accounts with `CreateAccountOperationBuilder`.
+
+**Why must I load the account before building a transaction?**
+The account holds the current sequence number that `TransactionBuilder` reads. A stale sequence number fails with `tx_bad_seq`, so reload the account and rebuild.
+
+**Which PHP version and extensions are required?**
+PHP 8.1 or newer with `bcmath`, `gmp`, `mbstring`, and `sodium`. See [Requirements](#requirements).
+
+**Where is the API reference?**
+The generated [API reference](https://soneso.github.io/stellar-php-sdk/) documents every public class and method. The guides under [docs/](docs/) cover tasks end to end.
+
 ## Development
 
 - Install dependencies with `composer install --prefer-dist --no-progress`.
