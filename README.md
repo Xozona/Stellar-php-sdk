@@ -7,6 +7,25 @@
 
 Build and sign Stellar transactions, query [Horizon](https://developers.stellar.org/docs/data/apis/horizon), and interact with [Soroban](https://developers.stellar.org/docs/build/smart-contracts/overview) smart contracts via RPC. Communicate with anchors and external services using built-in support for 23 SEPs.
 
+## Table of contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Supported networks](#supported-networks)
+- [Agent skill](#agent-skill)
+- [Documentation](#documentation)
+- [Compatibility](#compatibility)
+- [Development](#development)
+- [Security](#security)
+- [Community and support](#community-and-support)
+- [Contributing](#contributing)
+- [Versioning](#versioning)
+- [Related SDKs](#related-sdks)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
+
 ## Installation
 
 ```bash
