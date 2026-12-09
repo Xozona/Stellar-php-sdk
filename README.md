@@ -169,3 +169,8 @@ The same capabilities are available for other platforms:
 ## License
 
 Apache 2.0. See [LICENSE](LICENSE).
+
+## Acknowledgements
+
+This SDK is developed and maintained by [Soneso](https://soneso.com/) together with the Stellar community. It builds on the Stellar protocol and the work of the [Stellar Development Foundation](https://stellar.org/).
+
