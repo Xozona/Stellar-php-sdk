@@ -52,7 +52,10 @@ composer require soneso/stellar-php-sdk
 
 PHP 8.1 or newer. See [Requirements](#requirements) for the required extensions.
 
-## Quick examples
+## Quick start
+
+Import the SDK classes you use. The snippets assume the relevant builders and an `Asset`, `Network`, and `StellarSDK` instance are in scope.
+
 
 ### Send a payment
 
