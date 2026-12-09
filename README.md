@@ -37,13 +37,20 @@ Build and sign Stellar transactions, query [Horizon](https://developers.stellar.
 - [License](#license)
 - [Acknowledgements](#acknowledgements)
 
+## Requirements
+
+- PHP 8.1 or newer.
+- The `bcmath`, `gmp`, `mbstring`, and `sodium` extensions.
+- [Composer](https://getcomposer.org/) 2.
+- The `pcntl` extension is needed only for the streaming integration tests on Unix-like systems.
+
 ## Installation
 
 ```bash
 composer require soneso/stellar-php-sdk
 ```
 
-Requires PHP 8.1+.
+PHP 8.1 or newer. See [Requirements](#requirements) for the required extensions.
 
 ## Quick examples
 
