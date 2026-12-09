@@ -131,6 +131,13 @@ This repository includes an [Agent Skill](https://agentskills.io) that teaches A
 - [RPC API compatibility matrix](compatibility/rpc/RPC_COMPATIBILITY_MATRIX.md)
 - [SEP support matrices](compatibility/sep/)
 
+## Development
+
+- Install dependencies with `composer install --prefer-dist --no-progress`.
+- Run the unit suite with `composer test` and static analysis with `composer analyse`.
+- Build the API reference with `composer docs`.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) for setup details and [AGENTS.md](AGENTS.md) for the definition of done.
+
 ## Feedback
 
 If you're using this SDK, feedback helps improve it:
