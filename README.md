@@ -168,6 +168,76 @@ This repository includes an [Agent Skill](https://agentskills.io) that teaches A
 - [RPC API compatibility matrix](compatibility/rpc/RPC_COMPATIBILITY_MATRIX.md)
 - [SEP support matrices](compatibility/sep/)
 
+## Common tasks
+
+Short, self-contained snippets for frequent jobs. The [SDK usage guide](docs/sdk-usage.md) has the full detail behind each one.
+
+### Load an account and read its balances
+
+```php
+$sdk = StellarSDK::getTestNetInstance();
+$account = $sdk->requestAccount($accountId);
+foreach ($account->getBalances() as $balance) {
+    echo $balance->getAssetType() . ' ' . $balance->getBalance() . PHP_EOL;
+}
+```
+
+### Create a new account
+
+```php
+use Soneso\StellarSDK\CreateAccountOperationBuilder;
+
+$createOp = (new CreateAccountOperationBuilder($newAccountId, '10'))->build();
+```
+
+### Trust an asset
+
+```php
+use Soneso\StellarSDK\AssetTypeCreditAlphanum4;
+use Soneso\StellarSDK\ChangeTrustOperationBuilder;
+
+$usd = new AssetTypeCreditAlphanum4('USD', $issuerAccountId);
+$trustOp = (new ChangeTrustOperationBuilder($usd, '10000'))->build();
+```
+
+### Store data on an account
+
+```php
+use Soneso\StellarSDK\ManageDataOperationBuilder;
+
+$setData = (new ManageDataOperationBuilder('config', 'production'))->build();
+$deleteData = (new ManageDataOperationBuilder('config', null))->build();
+```
+
+### Stream incoming payments
+
+```php
+use Soneso\StellarSDK\Responses\Operations\OperationResponse;
+use Soneso\StellarSDK\Responses\Operations\PaymentOperationResponse;
+
+$sdk->payments()->forAccount($accountId)->cursor('now')->stream(function (OperationResponse $op) {
+    if ($op instanceof PaymentOperationResponse) {
+        echo $op->getAmount() . ' from ' . $op->getFrom() . PHP_EOL;
+    }
+});
+```
+
+### Call a Soroban contract
+
+```php
+use Soneso\StellarSDK\Soroban\Contract\ClientOptions;
+use Soneso\StellarSDK\Soroban\Contract\SorobanClient;
+use Soneso\StellarSDK\Xdr\XdrSCVal;
+
+$client = SorobanClient::forClientOptions(new ClientOptions(
+    sourceAccountKeyPair: $keyPair,
+    contractId: $contractId,
+    network: Network::testnet(),
+    rpcUrl: 'https://soroban-testnet.stellar.org',
+));
+$result = $client->invokeMethod('hello', [XdrSCVal::forSymbol('World')]);
+```
+
 ## Development
 
 - Install dependencies with `composer install --prefer-dist --no-progress`.
