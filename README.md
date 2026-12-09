@@ -93,6 +93,19 @@ $result = $client->invokeMethod('hello', [XdrSCVal::forSymbol('World')]);
 
 For complete walkthroughs, see the [documentation](docs/).
 
+## Supported networks
+
+The `Network` helper supplies the passphrase for a network, and each client takes a Horizon or RPC URL:
+
+| Network | Horizon |
+|---------|---------|
+| Public (mainnet) | `https://horizon.stellar.org` |
+| Testnet | `https://horizon-testnet.stellar.org` |
+| Futurenet | `https://horizon-futurenet.stellar.org` |
+| Custom or local | your own passphrase and server URL |
+
+Soroban RPC endpoints follow the same pattern, for example `https://soroban-testnet.stellar.org`. Always sign with the passphrase of the network you submit to; the network rejects a signature made for another passphrase.
+
 ## Agent Skill
 
 This repository includes an [Agent Skill](https://agentskills.io) that teaches AI coding agents how to use this SDK. See [skills/](skills/) for installation instructions.
