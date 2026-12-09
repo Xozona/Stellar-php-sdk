@@ -3,4 +3,10 @@ contact_links:
   - name: 💬 Feedback & Discussions
     url: https://github.com/Soneso/stellar-php-sdk/discussions
     about: For open-ended questions, ideas, or general feedback, please use Discussions.
+  - name: Support guide
+    url: https://github.com/Soneso/stellar-php-sdk/blob/main/SUPPORT.md
+    about: Where to find documentation, ask questions, and report bugs.
+  - name: Report a security vulnerability
+    url: https://github.com/Soneso/stellar-php-sdk/security/advisories/new
+    about: Please report security issues privately, not in a public issue.
 
