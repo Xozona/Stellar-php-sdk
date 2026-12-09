@@ -155,6 +155,17 @@ If you are using this SDK, feedback helps improve it:
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
+## Versioning
+
+This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). See [CHANGELOG.md](CHANGELOG.md) for released changes.
+
+## Related SDKs
+
+The same capabilities are available for other platforms:
+
+- [Stellar SDK for Flutter](https://github.com/Soneso/stellar_flutter_sdk)
+- Other Stellar SDKs are listed in the [Stellar developer documentation](https://developers.stellar.org/docs/tools/sdks)
+
 ## License
 
 Apache 2.0. See [LICENSE](LICENSE).
